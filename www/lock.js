@@ -21,14 +21,14 @@
     el.className = 'lock';
     el.innerHTML =
       '<div class="lk-top"><div class="lk-logo"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div>' +
-      '<div class="demo-tag">🧪 نسخة للعرض لفريق التقنية</div><h1>مرحباً هيثم</h1><p id="lk-msg">سجّل دخولك للمتابعة</p></div>' +
+      '<h1>مرحباً هيثم</h1><p id="lk-msg">سجّل دخولك للمتابعة</p></div>' +
       '<button class="lk-bio" id="lk-bio"><span class="lk-ring">' + ICON.face + '</span><b id="lk-bio-t">الدخول بالتعرف على الوجه</b></button>' +
       '<div class="lk-dots" id="lk-dots"><i></i><i></i><i></i><i></i></div>' +
       '<div class="lk-pad" id="lk-pad">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
       '<button data-k="bio" class="lk-mini" id="lk-mini">' + ICON.face + '</button><button data-k="0">0</button><button data-k="del" class="lk-mini">' + ICON.del + '</button></div>' +
       '<p class="lk-hint">رمز المرور التجريبي: 1234</p>' +
-      '<p class="lk-disc">⚠️ تطبيق لغرض التجربة والتطوير فقط — ليس تطبيقاً رسمياً لأي بنك</p>';
+      '<p class="lk-disc">🧪 نسخة للعرض لفريق التقنية<br>⚠️ تطبيق لغرض التجربة والتطوير فقط — ليس تطبيقاً رسمياً لأي بنك</p>';
     document.body.appendChild(el);
 
     el.querySelector('#lk-bio').addEventListener('click', bio);

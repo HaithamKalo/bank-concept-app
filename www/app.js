@@ -109,8 +109,7 @@
       ['ذهب', '#d4a72c', '<svg viewBox="0 0 40 40"><path d="M9 28l3-6h7l3 6zM18 28l3-6h7l3 6zM13.5 21l3-6h7l3 6z" fill="#f5c24b" stroke="#c9962a" stroke-width="1"/></svg>'],
       ['مصرفية مفتوحة', '#3b5bdb', '<svg viewBox="0 0 40 40"><rect x="13" y="9" width="19" height="13" rx="2.5" fill="#4c7dff"/><rect x="8" y="18" width="19" height="13" rx="2.5" fill="#40c08a"/><circle cx="13" cy="23" r="2" fill="#fff"/><path d="M17 23h6M11 27h12" stroke="#fff" stroke-width="1.6"/></svg>']
     ];
-    return '<div class="demo-tag">🧪 نسخة للعرض لفريق التقنية</div>' +
-      '<header class="hdr">' +
+    return '<header class="hdr">' +
       '<a class="me" href="#/services"><span class="av">' + esc(S.name[0]) + '</span><span><small>نقاطك</small><b>' + S.points + '</b></span></a>' +
       '<span class="brand">' + I.logo + '</span>' +
       '<span class="pill"><button data-soon="البحث">' + I.search + '</button><button data-soon="خدمة العملاء">' + I.headset + '</button><button data-notif>' + I.bell + '<i class="dot"></i></button></span>' +
