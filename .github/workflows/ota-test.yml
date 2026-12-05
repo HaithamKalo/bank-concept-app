@@ -1,0 +1,47 @@
+name: OTA test (old APK picks up latest bundle)
+
+# يثبّت APK قديم على المحاكي، يفتحه، ويسجّل هل نزّل حزمة OTA الأحدث وطبّقها
+on:
+  workflow_dispatch:
+    inputs:
+      apk_tag:
+        description: Release tag of the APK to install (e.g. v1.0.7)
+        required: true
+        default: v1.0.7
+
+jobs:
+  ota:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${{ inputs.apk_tag }}" -R ${{ github.repository }} -p '*.apk' -D apk && ls -l apk
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r apk/*.apk
+            adb logcat -c
+            adb shell monkey -p sa.kalo.bankconcept -c android.intent.category.LAUNCHER 1
+            sleep 45
+            echo "===== AFTER FIRST LAUNCH ====="
+            adb logcat -d | grep -E "CapgoUpdater|Capacitor/Console|Capacitor/Plugin|CapacitorHttp|chromium|Capacitor " | tail -120
+            echo "===== BACKGROUND + RESUME ====="
+            adb logcat -c
+            adb shell input keyevent KEYCODE_HOME
+            sleep 8
+            adb shell monkey -p sa.kalo.bankconcept -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb logcat -d | grep -E "CapgoUpdater|Capacitor/Console|Capacitor/Plugin|chromium" | tail -80
