@@ -349,3 +349,12 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .pill svg{width:24px;height:24px}
 .hdr{position:relative}
 .brand{position:absolute;left:50%;top:calc(50% + var(--st) / 2 - 2px);transform:translate(-50%,-50%)}
+.row .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-list .row{gap:10px;padding:10px}
+.acc-list .row .ic{width:34px;height:34px;font-size:15px}
+.acc-list .row .t b{white-space:nowrap;font-size:13px}
+.acc-list .row .v{font-size:13px}
+.row .t b{overflow:hidden;text-overflow:ellipsis}
+.acc-list .row .v{font-size:12.5px}
+.acc-list .row .t small{font-size:10.5px}
+.acc-list .row .ic{width:30px;height:30px}
