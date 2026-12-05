@@ -23,7 +23,7 @@
   };
 
   function userName() {
-    try { var s = JSON.parse(localStorage.getItem('bank-concept-state-v5')); if (s && s.fullName) return s.fullName; } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem('bank-concept-state-v6')); if (s && s.fullName) return s.fullName; } catch (e) {}
     return 'شهد محمد عبدالله الزهراني';
   }
 

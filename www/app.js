@@ -3,7 +3,7 @@
   'use strict';
 
   // ---------- data ----------
-  var KEY = 'bank-concept-state-v5';
+  var KEY = 'bank-concept-state-v6';
   var COLORS = ['#2f5d8a', '#7a4b8a', '#8a6a2f', '#2f8a6a', '#4d3a33'];
 
   function seed() {
@@ -13,7 +13,7 @@
       points: 373,
       hide: false,
       accounts: [
-        { id: 'cur', name: 'جاري', no: '4821', balance: 8200000.75 }
+        { id: 'cur', name: 'جاري', no: '4821', balance: 8212644.64 }
       ],
       card: { last4: '2290', balance: 0, frozen: false, show: false },
       txns: [
