@@ -46,12 +46,17 @@
           });
         });
       })
-      .catch(function (e) { if (manual) window.appToast('تعذّر الاتصال بخادم التحديثات'); console.warn('OTA', e); })
+      .catch(function (e) {
+        if (manual) window.appToast('تعذّر الاتصال بخادم التحديثات');
+        console.warn('OTA: check failed, retrying in 20s', e && (e.message || e));
+        setTimeout(function () { check(false); }, 20000);
+      })
       .then(function () { busy = false; });
   }
 
   window.otaCheck = check;
   check(false);
+  setInterval(function () { check(false); }, 5 * 60 * 1000); // كل 5 دقائق والتطبيق مفتوح
   if (Cap.Plugins.App) {
     Cap.Plugins.App.addListener('resume', function () { check(false); });
   }
