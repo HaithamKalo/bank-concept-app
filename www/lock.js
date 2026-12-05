@@ -21,7 +21,7 @@
     el.className = 'lock';
     el.innerHTML =
       '<div class="lk-top"><div class="lk-logo"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div>' +
-      '<h1>مرحباً هيثم</h1><p id="lk-msg">سجّل دخولك للمتابعة</p></div>' +
+      '<div class="demo-tag">🧪 نسخة للعرض لفريق التقنية</div><h1>مرحباً هيثم</h1><p id="lk-msg">سجّل دخولك للمتابعة</p></div>' +
       '<button class="lk-bio" id="lk-bio"><span class="lk-ring">' + ICON.face + '</span><b id="lk-bio-t">الدخول بالتعرف على الوجه</b></button>' +
       '<div class="lk-dots" id="lk-dots"><i></i><i></i><i></i><i></i></div>' +
       '<div class="lk-pad" id="lk-pad">' +

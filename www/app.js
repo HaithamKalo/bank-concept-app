@@ -89,7 +89,7 @@
     return '<div class="ptitle"><button class="ib" data-back>' + I.back + '</button><h2>' + esc(title) + '</h2></div>';
   }
   function disclaimer() {
-    return '<p class="disc">⚠️ هذا التطبيق نموذج لغرض التجربة والتطوير فقط، وليس تطبيقاً رسمياً لأي بنك.<br>جميع الأسماء والأرقام والأرصدة بيانات تجريبية.<span class="ver">v' + esc(window.APP_VERSION || '') + ' · KALO</span></p>';
+    return '<p class="disc">🧪 نسخة للعرض لفريق التقنية<br>⚠️ هذا التطبيق نموذج لغرض التجربة والتطوير فقط، وليس تطبيقاً رسمياً لأي بنك.<br>جميع الأسماء والأرقام والأرصدة بيانات تجريبية.<span class="ver">v' + esc(window.APP_VERSION || '') + ' · KALO</span></p>';
   }
   function qattaCard(x) {
     var sum = qSum(x), pct = Math.min(100, Math.round(sum / x.target * 100));
@@ -111,7 +111,8 @@
 
   R.home = function () {
     var spent = S.txns.filter(function (t) { return t.a < 0; }).reduce(function (s, t) { return s - t.a; }, 0);
-    return '<div class="top"><div class="who"><div class="av">' + esc(S.name[0]) + '</div><div><small>' + greet() + '</small><b>' + esc(S.name) + '</b></div></div>' +
+    return '<div class="demo-tag">🧪 نسخة للعرض لفريق التقنية</div>' +
+      '<div class="top"><div class="who"><div class="av">' + esc(S.name[0]) + '</div><div><small>' + greet() + '</small><b>' + esc(S.name) + '</b></div></div>' +
       '<div class="ibtns"><button class="ib" data-soon="البحث">' + I.search + '</button><button class="ib" data-notif>' + I.bell + '<span class="dot"></span></button></div></div>' +
       '<div class="hero"><span class="pts">★ ' + S.points + ' نقطة</span>' +
       '<div class="l">' + I.eye + 'الرصيد الإجمالي</div>' +
