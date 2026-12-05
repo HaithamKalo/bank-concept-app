@@ -458,3 +458,21 @@ html,body{background:var(--bg);color:var(--tx)}
 .vcard small{color:#eaf6f7}
 .lk-pad .lk-bio{margin:0;display:grid;flex-direction:initial;gap:0}
 .banks span{border-color:#fff;box-shadow:0 0 0 1px var(--line)}
+
+/* ---- login refinements to match reference ---- */
+.lock{padding-top:calc(var(--st) + 10px)}
+.lk-pill{box-shadow:0 1px 6px rgba(15,23,42,.08)}
+.lk-pill button{color:#0E1116}
+.lk-av{width:104px;height:104px;box-shadow:0 0 0 5px #fff,0 6px 16px rgba(15,23,42,.1);margin-top:36px}
+.lk-hi{font-size:18px;margin-top:20px}
+.lk-name{font-size:27px;font-weight:800}
+.lk-dots{gap:26px;margin:26px 0 2px}
+.lk-dots i{width:15px;height:15px;background:#C8CDD6}
+.lk-dots i.on{background:#0E1116}
+.lk-forgot{font-size:17px;font-weight:700;margin:14px 0 14px}
+.lk-pad{max-width:340px;gap:6px 0}
+.lk-pad button{height:84px;font-size:34px;font-weight:800;border-radius:24px}
+.lk-pad .lk-bio{color:#2F5BE0}
+.lk-pad .lk-bio svg{width:34px;height:34px;stroke-width:1.9}
+.lk-pad .lk-ico[aria-label="حذف"] svg{width:30px;height:30px;stroke-width:1.9}
+.lk-hint,.lk-disc{display:none}
