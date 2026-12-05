@@ -1,0 +1,94 @@
+name: Build APK + OTA bundle
+
+# كل push على main:
+#   1) يبني حزمة الواجهة (bundle.zip) + update.json  ← هذا اللي يوصل للجوالات OTA
+#   2) يبني APK موقّع (تحتاجه فقط أول تثبيت أو عند تغيير الجزء الأصلي/الإضافات)
+#   3) ينشر الكل في GitHub Release جديد يصير هو «latest»
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_VERSION_NAME: 1.0.${{ github.run_number }}
+      APP_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Stamp version + OTA manifest URL
+        run: |
+          cat > www/version.js <<EOF
+          window.APP_VERSION = '${APP_VERSION_NAME}';
+          window.OTA_MANIFEST_URL = 'https://github.com/${{ github.repository }}/releases/latest/download/update.json';
+          EOF
+          cat www/version.js
+
+      - name: Build OTA bundle
+        run: |
+          mkdir -p out
+          (cd www && zip -qr ../out/bundle.zip .)
+          cat > out/update.json <<EOF
+          {"version":"${APP_VERSION_NAME}","url":"https://github.com/${{ github.repository }}/releases/download/v${APP_VERSION_NAME}/bundle.zip"}
+          EOF
+          cat out/update.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Decode signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::Secret ANDROID_KEYSTORE_BASE64 is missing"; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Verify signature
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs "$APK" | head -3
+          cp "$APK" "out/bank-concept-v${APP_VERSION_NAME}.apk"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ github.event.head_commit.message || 'manual build' }}
+        run: |
+          gh release create "v${APP_VERSION_NAME}" out/* \
+            --title "v${APP_VERSION_NAME}" \
+            --notes "$NOTES" \
+            --latest
