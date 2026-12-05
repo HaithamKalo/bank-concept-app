@@ -2,9 +2,9 @@
   "appId": "sa.kalo.bankconcept",
   "appName": "نموذج بنكي",
   "webDir": "www",
-  "backgroundColor": "#0A0C11",
+  "backgroundColor": "#F5F6F8",
   "android": {
-    "backgroundColor": "#0A0C11"
+    "backgroundColor": "#F5F6F8"
   },
   "plugins": {
     "CapacitorHttp": {
@@ -13,7 +13,7 @@
     "SystemBars": {
       "insetsHandling": "css",
       "initialViewportFitValueHint": "cover",
-      "style": "DARK"
+      "style": "LIGHT"
     },
     "CapacitorUpdater": {
       "autoUpdate": false,

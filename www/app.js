@@ -316,5 +316,7 @@
     });
   }
 
+  try { if (Cap && Cap.Plugins && Cap.Plugins.SystemBars) Cap.Plugins.SystemBars.setStyle({ style: 'LIGHT' }); } catch (e) {}
+
   render();
 })();
