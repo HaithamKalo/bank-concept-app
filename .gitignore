@@ -3,3 +3,4 @@ out/
 *.jks
 *.keystore
 .DS_Store
+!android/test-signing/test.jks
