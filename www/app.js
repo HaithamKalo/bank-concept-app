@@ -3,13 +3,13 @@
   'use strict';
 
   // ---------- data ----------
-  var KEY = 'bank-concept-state-v6';
+  var KEY = 'bank-concept-state-v7';
   var COLORS = ['#2f5d8a', '#7a4b8a', '#8a6a2f', '#2f8a6a', '#4d3a33'];
 
   function seed() {
     return {
       name: 'شهد',
-      fullName: 'شهد محمد الزهراني',
+      fullName: 'شهد محمد عواض الزهراني',
       points: 373,
       hide: false,
       accounts: [
@@ -110,7 +110,7 @@
       ['مصرفية مفتوحة', '#3b5bdb', '<svg viewBox="0 0 40 40"><rect x="13" y="9" width="19" height="13" rx="2.5" fill="#4c7dff"/><rect x="8" y="18" width="19" height="13" rx="2.5" fill="#40c08a"/><circle cx="13" cy="23" r="2" fill="#fff"/><path d="M17 23h6M11 27h12" stroke="#fff" stroke-width="1.6"/></svg>']
     ];
     return '<header class="hdr">' +
-      '<a class="me" href="#/services"><span class="av"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#cfe0f7"/><circle cx="24" cy="19" r="8" fill="#6f8fc9"/><path d="M9 41c2-7.5 8-11.5 15-11.5S37 33.5 39 41a24 24 0 0 1-30 0z" fill="#6f8fc9"/></svg></span><span class="me-t"><b class="hi">مرحباً ' + esc(S.name) + '</b><small>نقاطك <b>' + S.points + '</b></small></span></a>' +
+      '<a class="me" href="#/services"><span class="av"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#cfe0f7"/><circle cx="24" cy="19" r="8" fill="#6f8fc9"/><path d="M9 41c2-7.5 8-11.5 15-11.5S37 33.5 39 41a24 24 0 0 1-30 0z" fill="#6f8fc9"/></svg></span><span class="me-t"><small>نقاطك</small><b class="pts">' + S.points + '</b></span></a>' +
       '<span class="brand">' + I.logo + '</span>' +
       '<span class="pill"><button data-soon="البحث">' + I.search + '</button><button data-soon="خدمة العملاء">' + I.headset + '</button><button data-notif>' + I.bell + '<i class="dot"></i></button></span>' +
       '</header>' +
