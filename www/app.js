@@ -235,7 +235,8 @@
       return '<button data-soon="' + x[1] + '"><span class="e">' + x[0] + '</span>' + x[1] + '</button>';
     }).join('') + '</div>' +
       '<button class="btn s" data-reset style="margin-top:18px">إعادة ضبط البيانات التجريبية</button>' +
-      '<button class="btn s" data-checkupdate style="margin-top:8px">البحث عن تحديث</button>' + disclaimer();
+      '<button class="btn s" data-checkupdate style="margin-top:8px">البحث عن تحديث</button>' +
+      '<button class="btn s" data-logout style="margin-top:8px;color:var(--rd)">تسجيل الخروج</button>' + disclaimer();
   };
 
   // ---------- router ----------
@@ -350,6 +351,7 @@
       return;
     }
     if ('doreset' in d) { S = seed(); save(); closeSheet(); location.hash = '#/home'; render(); toast('تمت إعادة الضبط'); return; }
+    if ('logout' in d) { location.hash = '#/home'; if (window.appLock) window.appLock(); return; }
     if ('checkupdate' in d) { if (window.otaCheck) window.otaCheck(true); else toast('التحديث متاح داخل التطبيق فقط'); return; }
   });
 
