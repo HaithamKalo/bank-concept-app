@@ -46,8 +46,9 @@ jobs:
         run: |
           mkdir -p out
           (cd www && zip -qr ../out/bundle.zip .)
+          SUM=$(sha256sum out/bundle.zip | cut -d' ' -f1)
           cat > out/update.json <<EOF
-          {"version":"${APP_VERSION_NAME}","url":"https://github.com/${{ github.repository }}/releases/download/v${APP_VERSION_NAME}/bundle.zip"}
+          {"version":"${APP_VERSION_NAME}","url":"https://github.com/${{ github.repository }}/releases/download/v${APP_VERSION_NAME}/bundle.zip","checksum":"${SUM}"}
           EOF
           cat out/update.json
 

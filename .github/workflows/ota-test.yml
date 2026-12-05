@@ -45,3 +45,5 @@ jobs:
             adb shell monkey -p sa.kalo.bankconcept -c android.intent.category.LAUNCHER 1
             sleep 20
             adb logcat -d | grep -E "CapgoUpdater|Capacitor/Console|Capacitor/Plugin|chromium" | tail -80
+            echo "===== RUNNING VERSION ====="
+            adb logcat -d | grep -E "Version successfully loaded|Current bundle loaded" | tail -3

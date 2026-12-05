@@ -29,15 +29,17 @@
     fetch(window.OTA_MANIFEST_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (m) {
-        if (!m || !m.version || !m.url || !newer(m.version, window.APP_VERSION)) {
+        if (!m || !m.version || !m.url || !m.checksum || !newer(m.version, window.APP_VERSION)) {
           if (manual) window.appToast('✅ عندك آخر إصدار (v' + window.APP_VERSION + ')');
           return;
         }
         return U.list().then(function (res) {
           var have = (res.bundles || []).filter(function (b) { return b.version === m.version && b.status !== 'error'; })[0];
-          return have || U.download({ url: m.url, version: m.version });
+          return have || U.download({ url: m.url, version: m.version, checksum: m.checksum });
         }).then(function (bundle) {
+          console.log('OTA: downloaded ' + m.version + ' id=' + bundle.id);
           return U.next({ id: bundle.id }).then(function () {
+            console.log('OTA: next set to ' + m.version);
             window.appToast('🆕 تحديث جديد جاهز (v' + m.version + ')<button id="ota-now">حدّث الآن</button>', 0);
             var b = document.getElementById('ota-now');
             if (b) b.onclick = function () { U.set({ id: bundle.id }); };
