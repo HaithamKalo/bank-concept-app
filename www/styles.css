@@ -476,3 +476,8 @@ html,body{background:var(--bg);color:var(--tx)}
 .lk-pad .lk-bio svg{width:34px;height:34px;stroke-width:1.9}
 .lk-pad .lk-ico[aria-label="حذف"] svg{width:30px;height:30px;stroke-width:1.9}
 .lk-hint,.lk-disc{display:none}
+
+/* avatar must stay a perfect circle on every screen height */
+.lk-av{flex:none;aspect-ratio:1/1;min-height:104px;border-radius:50%}
+.lk-av svg{display:block;width:100%;height:100%}
+@media (max-height:720px){.lk-av{width:88px;height:88px;min-height:88px}}
