@@ -1,0 +1,60 @@
+name: Smoke test (launch APK on emulator)
+
+# يثبّت آخر APK منشور على محاكي Android، يفتحه، ويطبع أي crash من logcat
+on:
+  workflow_run:
+    workflows: ["Build APK + OTA bundle"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [29, 35]
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download latest APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R ${{ github.repository }} -p '*.apk' -D apk
+          ls -l apk
+
+      - name: Launch on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r apk/*.apk
+            adb logcat -c
+            adb shell monkey -p sa.kalo.bankconcept -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb shell pidof sa.kalo.bankconcept && echo "APP_ALIVE" || echo "APP_DEAD"
+            adb logcat -d -b crash > crash.txt || true
+            adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|bankconcept|CapgoUpdater|chromium" | tail -150 > app.txt || true
+            echo "===== CRASH BUFFER ====="; cat crash.txt
+            echo "===== APP LOG ====="; cat app.txt
+            adb exec-out screencap -p > screen.png
+            adb shell pidof sa.kalo.bankconcept
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-api${{ matrix.api-level }}
+          path: |
+            crash.txt
+            app.txt
+            screen.png
