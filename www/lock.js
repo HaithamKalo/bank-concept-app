@@ -4,7 +4,7 @@
   'use strict';
   var Cap = window.Capacitor;
   var native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
-  var Bio = native && Cap.Plugins && Cap.Plugins.NativeBiometric;
+  var Bio = null; // الدخول برمز الدخول فقط
   var DEMO_PIN = '12345';
   var LEN = 5;
   var RELOCK_MS = 60000;
@@ -23,8 +23,8 @@
   };
 
   function userName() {
-    try { var s = JSON.parse(localStorage.getItem('bank-concept-state-v5')); if (s && s.name) return s.name; } catch (e) {}
-    return 'شهد';
+    try { var s = JSON.parse(localStorage.getItem('bank-concept-state-v5')); if (s && s.fullName) return s.fullName; } catch (e) {}
+    return 'شهد محمد الزهراني';
   }
 
   function build() {
@@ -42,7 +42,7 @@
       '<button class="lk-forgot" data-lk-soon="استعادة رمز الدخول">نسيت رمز الدخول السريع؟</button>' +
       '<div class="lk-pad" id="lk-pad">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
-      '<button data-k="bio" class="lk-ico lk-bio" id="lk-mini" aria-label="الدخول بالوجه">' + ICON.face + '</button><button data-k="0">0</button>' +
+      '<span class="lk-ico" id="lk-mini"></span><button data-k="0">0</button>' +
       '<button data-k="del" class="lk-ico" aria-label="حذف">' + ICON.del + '</button></div>' +
       '<p class="lk-hint">رمز الدخول التجريبي: 12345</p>' +
       '<p class="lk-disc">🧪 نسخة للعرض لفريق التقنية<br>⚠️ تطبيق لغرض التجربة والتطوير فقط — ليس تطبيقاً رسمياً لأي بنك</p>';

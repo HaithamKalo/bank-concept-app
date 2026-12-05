@@ -9,6 +9,7 @@
   function seed() {
     return {
       name: 'شهد',
+      fullName: 'شهد محمد الزهراني',
       points: 373,
       hide: false,
       accounts: [
