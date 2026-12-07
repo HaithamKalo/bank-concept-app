@@ -70,7 +70,7 @@
     plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     topup: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="15" height="11" rx="2"/><circle cx="9.5" cy="11.5" r="2.2"/><path d="M19 14v6M16 17h6"/></svg>',
     sliders: '<svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
-    logo: '<svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>'
+    logo: '<svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="M12 10v6M9.5 12.5 12 10l2.5 2.5"/></svg>'
   };
 
   function back(title) {
