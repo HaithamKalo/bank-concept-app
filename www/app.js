@@ -3,7 +3,7 @@
   'use strict';
 
   // ---------- data ----------
-  var KEY = 'bank-concept-state-v7';
+  var KEY = 'bank-concept-state-v8';
   var COLORS = ['#2f5d8a', '#7a4b8a', '#8a6a2f', '#2f8a6a', '#4d3a33'];
 
   function seed() {
@@ -17,11 +17,16 @@
       ],
       card: { last4: '2290', balance: 0, frozen: false, show: false },
       txns: [
-        { t: 'مطعم', d: '3 ديسمبر', a: -460, e: '🍽️' },
-        { t: 'محطة وقود', d: '3 ديسمبر', a: -120, e: '⛽' },
-        { t: 'سوبرماركت', d: '4 ديسمبر', a: -1312.75, e: '🛒' },
-        { t: 'تحويل إلى محمد', d: '4 ديسمبر', a: -20000, e: '↗️' },
-        { t: 'تحويل وارد', d: '****** · 5 ديسمبر', a: 8000000, e: '↙️' }
+        { t: 'تحويل وارد', d: '****** · ١٨ نوفمبر', a: 8000000, e: '↙️' },
+        { t: 'سوبرماركت', d: '١٩ نوفمبر', a: -1312.75, e: '🛒' },
+        { t: 'مطعم', d: '٢١ نوفمبر', a: -450, e: '🍽️' },
+        { t: 'محطة وقود', d: '٢٣ نوفمبر', a: -120, e: '⛽' },
+        { t: 'إيداع أرباح', d: '٢٥ نوفمبر', a: 12500, e: '💼' },
+        { t: 'تحويل إلى محمد', d: '٢٨ نوفمبر', a: -2000, e: '↗️' },
+        { t: 'فاتورة الكهرباء', d: '١ ديسمبر', a: -287.40, e: '⚡' },
+        { t: 'فاتورة الجوال', d: '٣ ديسمبر', a: -315, e: '📱' },
+        { t: 'مشتريات أونلاين', d: '٥ ديسمبر', a: -899, e: '🛍️' },
+        { t: 'سحب صراف آلي', d: '٧ ديسمبر', a: -5000, e: '🏧' }
       ],
       bens: [
         { n: 'محمد', i: 'م', c: COLORS[0], iban: 'SA•• •••• 3108' },
@@ -189,7 +194,7 @@
     var cats = [['🏠', 'عقارات واستثمار', 42000, '#5B8CFF'], ['✈️', 'سفر', 18500, '#2DD4BF'], ['🍽️', 'مطاعم', 6400, '#FF6B6B'], ['🛒', 'سوبرماركت', 5200, '#F5C24B'], ['📦', 'أخرى', 3100, '#8C95A8']];
     var max = cats[0][2];
     return back('الوضع المالي') +
-      '<section class="bal" style="margin-top:4px"><span class="bal-l"><span>صافي الثروة</span></span>' + amt(total(), 'bal-v') + '<span class="up-txt">▲ 8,000,000 ر.س دخل هذا الشهر</span></section>' +
+      '<section class="bal" style="margin-top:4px"><span class="bal-l"><span>صافي الثروة</span></span>' + amt(total(), 'bal-v') + '<span class="up-txt">▲ 8,012,500 ر.س وارد آخر ٢٠ يوم</span></section>' +
       '<div class="sec"><h3>مصاريف ديسمبر</h3></div><div class="list">' + cats.map(function (c) {
         return '<div class="row"><span class="ic">' + c[0] + '</span><div class="t"><b class="cb">' + c[1] + '<span>' + money(c[2]).replace('.00', '') + ' ر.س</span></b><div class="pb"><i style="width:' + Math.round(c[2] / max * 100) + '%;background:' + c[3] + '"></i></div></div></div>';
       }).join('') + '</div>';
@@ -253,7 +258,7 @@
     var d = el.dataset;
     if ('back' in d) { history.length > 1 ? history.back() : (location.hash = '#/home'); return; }
     if (d.soon) { e.preventDefault(); toast('🧪 «' + esc(d.soon) + '» — متاحة في النسخة الكاملة'); return; }
-    if ('notif' in d) { toast('🔔 تحويل وارد 8,000,000 ر.س إلى حسابك الجاري'); return; }
+    if ('notif' in d) { toast('🔔 تم إيداع تحويل وارد 8,000,000 ر.س بتاريخ ١٨ نوفمبر'); return; }
     if ('hide' in d) { S.hide = !S.hide; save(); render(true); return; }
     if ('tx' in d) { openTx = !openTx; render(true); return; }
     if ('freeze' in d) { S.card.frozen = !S.card.frozen; save(); render(true); toast(S.card.frozen ? '🔒 تم تجميد البطاقة' : '🔓 تم فك تجميد البطاقة'); return; }
