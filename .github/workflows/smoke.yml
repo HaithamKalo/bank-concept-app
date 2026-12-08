@@ -1,15 +1,16 @@
 name: Smoke test (launch APK on emulator)
 
 # يثبّت آخر APK منشور على محاكي Android، يفتحه، ويطبع أي crash من logcat
+# 2026-12-09: كان يعتمد على workflow_run وما اشتغل تلقائياً ولا مرة بعد 5 ديسمبر؛ صار يُستدعى مباشرة من build.yml بعد النشر
 on:
-  workflow_run:
-    workflows: ["Build APK + OTA bundle"]
-    types: [completed]
+  workflow_call:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   smoke:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
