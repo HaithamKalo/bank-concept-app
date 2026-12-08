@@ -98,3 +98,8 @@ jobs:
             --title "v${APP_VERSION_NAME}" \
             --notes "$NOTES" \
             --latest
+
+  # فحص تشغيل الـ APK المنشور على محاكي Android (API 29 و 35): يفشل لو التطبيق انهار عند الفتح
+  smoke:
+    needs: build
+    uses: ./.github/workflows/smoke.yml
