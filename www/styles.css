@@ -535,3 +535,42 @@ html,body{background:var(--bg)}
 .acc-n{font-size:15px}
 .acc-tx{font-size:16px}
 .nav{background:rgba(255,255,255,.82)}
+
+/* ---- v5: balanced, consistent sizing ---- */
+.me .av{width:46px;height:46px}
+.me .av svg{width:46px;height:46px}
+.me-t small{font-size:12px}
+.me-t .pts{font-size:16px;font-weight:700}
+.brand svg{width:28px;height:28px}
+.pill button{width:36px;height:34px}
+.pill svg{width:21px;height:21px}
+.stories{gap:12px}
+.stories button{font-size:12px;min-width:72px}
+.ring{width:64px;height:64px;padding:2.5px}
+.ring svg{padding:12px}
+.bal{margin:20px 0 6px}
+.bal-l{font-size:14px}
+.bal-l svg{width:20px;height:20px}
+.bal-v{font-size:clamp(28px,8.5vw,34px)}
+.bal-b{font-size:14px;padding:11px 22px}
+.bal-b svg{width:18px;height:18px}
+.promo-g{font-size:13px}
+.promo-g b{font-size:15px}
+.pg-i svg{width:30px;height:30px}
+.sec{margin:22px 2px 11px}
+.sec h3{font-size:17px;font-weight:700}
+.sec a{font-size:13px;font-weight:600}
+.acc-v{font-size:20px}
+.acc-n{font-size:13px}
+.acc-tx{font-size:14px}
+.chip-t{font-size:12px}
+.bnpl-b b{font-size:14px}
+.bnpl-b button{font-size:14px}
+.ops span{width:46px;height:46px;font-size:16px}
+.ops button{font-size:11px}
+.grid .e{font-size:20px}
+.grid button{font-size:12px;padding:14px 6px}
+.row .ic{width:38px;height:38px;font-size:17px}
+.row .t b{font-size:14px}
+.vc-v{font-size:19px}
+.visa{font-size:20px}
